@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clinic Appointment Management System">
+  <title>CarePoint | Clinic Appointment Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">+</span><span>CarePoint<small>Clinic Management</small></span></a>
+    <div class="topbar-right"><span class="live-dot"></span> Appointment Dashboard</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CLINIC OPERATIONS</p>
+        <h1>Appointments, <span>made simple.</span></h1>
+        <p class="hero-copy">Manage patient bookings and keep your clinic organized in one place.</p>
+      </div>
+      <div class="hero-badge"><span class="badge-icon">✚</span><div><strong>Care that counts</strong><small>Every visit starts here</small></div></div>
+    </section>
+
+    <section class="stats" aria-label="Appointment summary">
+      <article class="stat-card"><span class="stat-label">Total appointments</span><strong id="totalCount">0</strong><span class="stat-foot">All bookings</span></article>
+      <article class="stat-card"><span class="stat-label">Pending</span><strong id="pendingCount">0</strong><span class="stat-foot">Awaiting confirmation</span></article>
+      <article class="stat-card"><span class="stat-label">Confirmed</span><strong id="confirmedCount">0</strong><span class="stat-foot">Ready for visit</span></article>
+      <article class="stat-card"><span class="stat-label">Completed</span><strong id="completedCount">0</strong><span class="stat-foot">Visits completed</span></article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">NEW BOOKING</p><h2>Book an appointment</h2></div>
+          <span class="heading-icon">＋</span>
+        </div>
+        <form id="appointmentForm">
+          <label for="patient_name">Patient full name *</label>
+          <input id="patient_name" name="patient_name" maxlength="120" placeholder="e.g. Aman Suman" required>
+
+          <div class="form-row">
+            <div><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" maxlength="20" placeholder="+91 98765 43210" required></div>
+            <div><label for="email">Email address</label><input id="email" name="email" type="email" maxlength="160" placeholder="patient@example.com"></div>
+          </div>
+
+          <label for="doctor_id">Choose doctor *</label>
+          <select id="doctor_id" name="doctor_id" required><option value="">Loading doctors...</option></select>
+
+
+
+          
+
+          <div class="form-row">
+            <div><label for="appointment_date">Appointment date *</label><input id="appointment_date" name="appointment_date" type="date" required></div>
+            <div><label for="appointment_time">Preferred time *</label><input id="appointment_time" name="appointment_time" type="time" required></div>
+          </div>
+
+          <label for="reason">Reason for visit *</label>
+          <textarea id="reason" name="reason" rows="3" maxlength="500" placeholder="Briefly describe the reason for the visit" required></textarea>
+
+          <button class="primary-button" type="submit"><span>＋</span> Confirm booking</button>
+          <p class="form-note">Fields marked * are required.</p>
+          <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="panel appointments-panel">
+        <div class="panel-heading list-heading">
+          <div><p class="eyebrow">CLINIC SCHEDULE</p><h2>Recent appointments</h2></div>
+          <button id="refreshButton" class="icon-button" type="button" aria-label="Refresh appointments" title="Refresh">↻</button>
+        </div>
+        <div class="toolbar">
+          <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search patient, phone, doctor..."></div>
+          <span id="resultCount" class="result-count">0 records</span>
+        </div>
+        <div id="appointmentsList" class="appointments-list">
+          <div class="empty-state"><div class="empty-icon">▤</div><strong>Loading appointments</strong><p>Connecting to the clinic database...</p></div>
+        </div>
+        <p class="list-note">Status can be changed from each appointment card.</p>
+      </section>
+    </section>
+    <footer><span>CarePoint Clinic Appointment Management System</span><span>Academic project · HTML, CSS, JavaScript, Node.js & MySQL</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
